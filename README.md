@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://bambulab.com/assets/logo.svg" alt="Bambu Lab" width="180">
+</p>
+
 # Bambu Lab API для PHP
 
 Полностью типизированный PHP 8.4 SDK для локального управления принтерами Bambu Lab.
