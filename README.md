@@ -1,4 +1,4 @@
-# Bambu Labs API для PHP
+# Bambu Lab API для PHP
 
 Полностью типизированный PHP 8.4 SDK для локального управления принтерами Bambu Lab.
 
@@ -42,7 +42,7 @@ SDK использует несколько локальных сервисов 
 ## Установка
 
 ```bash
-composer require hopex/bambulabs-sdk
+composer require hopex/bambulab-sdk
 ```
 
 ## Настройка принтера
