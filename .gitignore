@@ -1,0 +1,8 @@
+/.phpunit.cache
+/vendor
+/.run
+.env
+.phpunit.result.cache
+auth.json
+/.idea
+/.vscode

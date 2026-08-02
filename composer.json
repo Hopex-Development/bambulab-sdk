@@ -1,0 +1,49 @@
+{
+  "name": "hopex/bambulab-sdk",
+  "description": "Typed PHP SDK for local control and monitoring of Bambu Lab 3D printers.",
+  "keywords": [
+    "bambu-lab",
+    "bambulab",
+    "3d-printer",
+    "mqtt",
+    "ftps",
+    "sdk",
+    "php"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "CXRSE",
+      "email": "hopex.schizo@gmail.com"
+    }
+  ],
+  "homepage": "https://github.com/Hopex-Development/bambulab-sdk",
+  "support": {
+    "issues": "https://github.com/Hopex-Development/bambulab-sdk/issues",
+    "source": "https://github.com/Hopex-Development/bambulab-sdk"
+  },
+  "require": {
+    "php": "^8.4",
+    "ext-curl": "*",
+    "ext-json": "*",
+    "ext-openssl": "*",
+    "php-mqtt/client": "^2.3"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^12.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Hopex\\BambuLab\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Hopex\\BambuLab\\Tests\\": "tests/"
+    }
+  },
+  "config": {
+    "sort-packages": true
+  }
+}
