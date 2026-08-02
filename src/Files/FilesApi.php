@@ -27,32 +27,6 @@ final readonly class FilesApi
     }
 
     /**
-     * Загружает локальный файл на принтер.
-     *
-     * Если удалённое имя не указано, используется имя локального файла.
-     *
-     * @param string      $localPath  Путь к локальному файлу.
-     * @param string|null $remoteName Имя или путь файла на принтере.
-     *
-     * @return string Фактический удалённый путь загруженного файла.
-     */
-    public function upload(
-        string $localPath,
-        ?string $remoteName = null,
-    ): string {
-        $remoteName ??= basename($localPath);
-
-        $this->withConnection(
-            fn() => $this->transfer->upload(
-                localPath: $localPath,
-                remotePath: $remoteName,
-            ),
-        );
-
-        return $remoteName;
-    }
-
-    /**
      * Загружает локальный файл на принтер и возвращает его описание.
      *
      * Если удалённое имя не указано, используется имя локального файла.
@@ -111,6 +85,32 @@ final readonly class FilesApi
     }
 
     /**
+     * Загружает локальный файл на принтер.
+     *
+     * Если удалённое имя не указано, используется имя локального файла.
+     *
+     * @param string      $localPath  Путь к локальному файлу.
+     * @param string|null $remoteName Имя или путь файла на принтере.
+     *
+     * @return string Фактический удалённый путь загруженного файла.
+     */
+    public function upload(
+        string $localPath,
+        ?string $remoteName = null,
+    ): string {
+        $remoteName ??= basename($localPath);
+
+        $this->withConnection(
+            fn() => $this->transfer->upload(
+                localPath: $localPath,
+                remotePath: $remoteName,
+            ),
+        );
+
+        return $remoteName;
+    }
+
+    /**
      * Выполняет операцию с автоматическим подключением и отключением.
      *
      * Если транспорт уже инициализирован внешним кодом, его состояние
@@ -137,6 +137,49 @@ final readonly class FilesApi
                 $this->transfer->disconnect();
             }
         }
+    }
+
+    /**
+     * Находит файл или директорию по имени.
+     *
+     * Поиск выполняется только внутри указанной директории
+     * и не обходит вложенные директории рекурсивно.
+     *
+     * Сравнение имени выполняется с учётом регистра.
+     *
+     * @param string $name      Имя файла или директории.
+     * @param string $directory Путь директории на принтере.
+     *
+     * @return FileEntry|null Найденный элемент или null.
+     */
+    public function find(
+        string $name,
+        string $directory = '/',
+    ): ?FileEntry {
+        $name = trim($name);
+
+        if ($name === '') {
+            return null;
+        }
+
+        return array_find($this->entries($directory), fn($entry) => $entry->name === $name);
+    }
+
+    /**
+     * Возвращает типизированное содержимое директории принтера.
+     *
+     * Каждый элемент содержит имя, путь, тип, размер, дату изменения
+     * и исходные атрибуты FTPS.
+     *
+     * @param string $directory Путь директории.
+     *
+     * @return list<FileEntry>
+     */
+    public function entries(string $directory = '/'): array
+    {
+        return $this->withConnection(
+            fn(): array => $this->transfer->entries($directory),
+        );
     }
 
     /**
@@ -230,23 +273,6 @@ final readonly class FilesApi
     }
 
     /**
-     * Возвращает типизированное содержимое директории принтера.
-     *
-     * Каждый элемент содержит имя, путь, тип, размер, дату изменения
-     * и исходные атрибуты FTPS.
-     *
-     * @param string $directory Путь директории.
-     *
-     * @return list<FileEntry>
-     */
-    public function entries(string $directory = '/'): array
-    {
-        return $this->withConnection(
-            fn(): array => $this->transfer->entries($directory),
-        );
-    }
-
-    /**
      * Возвращает только директории.
      *
      * Обычные файлы исключаются из результата.
@@ -335,31 +361,5 @@ final readonly class FilesApi
                 name: $name,
                 directory: $directory,
             ) !== null;
-    }
-
-    /**
-     * Находит файл или директорию по имени.
-     *
-     * Поиск выполняется только внутри указанной директории
-     * и не обходит вложенные директории рекурсивно.
-     *
-     * Сравнение имени выполняется с учётом регистра.
-     *
-     * @param string $name      Имя файла или директории.
-     * @param string $directory Путь директории на принтере.
-     *
-     * @return FileEntry|null Найденный элемент или null.
-     */
-    public function find(
-        string $name,
-        string $directory = '/',
-    ): ?FileEntry {
-        $name = trim($name);
-
-        if ($name === '') {
-            return null;
-        }
-
-        return array_find($this->entries($directory), fn($entry) => $entry->name === $name);
     }
 }

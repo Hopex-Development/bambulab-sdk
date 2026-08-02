@@ -8,6 +8,10 @@ use Hopex\BambuLab\Printer\DTO\PrinterCredentials;
 
 interface TransportContract
 {
+    public bool $connected {
+        get;
+    }
+
     /**
      * Устанавливает соединение с принтером.
      *
@@ -19,10 +23,6 @@ interface TransportContract
      * Закрывает соединение с принтером.
      */
     public function disconnect(): void;
-
-    public bool $connected {
-        get;
-    }
 
     /**
      * Выполняет одну итерацию обработки входящих MQTT-сообщений.

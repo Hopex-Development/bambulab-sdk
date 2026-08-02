@@ -59,8 +59,8 @@ final readonly class GcodeApi
         return ($this->sender)([
             'print' => [
                 'sequence_id' => '0',
-                'command' => 'gcode_line',
-                'param' => $gcode,
+                'command'     => 'gcode_line',
+                'param'       => $gcode,
             ],
         ]);
     }

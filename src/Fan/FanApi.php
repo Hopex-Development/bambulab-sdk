@@ -347,6 +347,36 @@ final readonly class FanApi
     }
 
     /**
+     * Выключает вентилятор охлаждения модели.
+     *
+     * @return bool true, если команда успешно передана транспорту.
+     */
+    public function turnOffPart(): bool
+    {
+        return $this->setPart(self::MIN_SPEED);
+    }
+
+    /**
+     * Выключает дополнительный боковой вентилятор.
+     *
+     * @return bool true, если команда успешно передана транспорту.
+     */
+    public function turnOffAuxiliary(): bool
+    {
+        return $this->setAuxiliary(self::MIN_SPEED);
+    }
+
+    /**
+     * Выключает вентилятор камеры.
+     *
+     * @return bool true, если команда успешно передана транспорту.
+     */
+    public function turnOffChamber(): bool
+    {
+        return $this->setChamber(self::MIN_SPEED);
+    }
+
+    /**
      * Проверяет наличие дополнительного бокового вентилятора.
      *
      * Не все модели принтеров оснащены этим вентилятором.
@@ -378,35 +408,5 @@ final readonly class FanApi
     public function hasChamber(): ?bool
     {
         return ($this->chamberAvailableResolver)();
-    }
-
-    /**
-     * Выключает вентилятор охлаждения модели.
-     *
-     * @return bool true, если команда успешно передана транспорту.
-     */
-    public function turnOffPart(): bool
-    {
-        return $this->setPart(self::MIN_SPEED);
-    }
-
-    /**
-     * Выключает дополнительный боковой вентилятор.
-     *
-     * @return bool true, если команда успешно передана транспорту.
-     */
-    public function turnOffAuxiliary(): bool
-    {
-        return $this->setAuxiliary(self::MIN_SPEED);
-    }
-
-    /**
-     * Выключает вентилятор камеры.
-     *
-     * @return bool true, если команда успешно передана транспорту.
-     */
-    public function turnOffChamber(): bool
-    {
-        return $this->setChamber(self::MIN_SPEED);
     }
 }

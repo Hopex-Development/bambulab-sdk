@@ -28,6 +28,11 @@ final class MqttTransport implements TransportContract
     private const string DEFAULT_USERNAME = 'bblp';
 
     /**
+     * Признак установленного MQTT-соединения.
+     */
+    public bool $connected = false;
+
+    /**
      * Активный MQTT-клиент.
      */
     private ?MqttClient $client = null;
@@ -36,11 +41,6 @@ final class MqttTransport implements TransportContract
      * Учётные данные подключённого принтера.
      */
     private ?PrinterCredentials $credentials = null;
-
-    /**
-     * Признак установленного MQTT-соединения.
-     */
-    public bool $connected = false;
 
     /**
      * Признак запущенного блокирующего цикла обработки сообщений.
